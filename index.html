@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SamikCorp Finance - Integrated Financial Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0a192f', // Deep Navy
+                            800: '#112240', // Lighter Navy
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706', // Rich Gold
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Smooth Fade In */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- TAMBAHAN STYLE UNTUK CALCULATOR --- */
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #d97706; margin-top: -8px; cursor: pointer; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; background: #e2e8f0; border-radius: 2px; }
+    </style>
+</head>
+<body class="font-sans text-slate-600 antialiased bg-slate-50 relative">
+
+    <a href="https://wa.me/62812345678" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:bg-green-600 hover:scale-110 transition duration-300 animate-bounce">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="bg-navy-900 text-slate-400 text-xs py-2 overflow-hidden border-b border-white/10 relative z-50">
+        <div class="flex whitespace-nowrap animate-marquee hover:pause">
+            <span class="mx-4"><i class="fas fa-caret-up text-green-500"></i> USD/IDR: 15,850 (+0.2%)</span>
+            <span class="mx-4"><i class="fas fa-caret-down text-red-500"></i> EUR/IDR: 16,920 (-0.1%)</span>
+            <span class="mx-4"><i class="fas fa-caret-up text-green-500"></i> IHSG: 7,200 (+1.5%)</span>
+            <span class="mx-4"><i class="fas fa-caret-up text-green-500"></i> GOLD: $2,045/oz (+0.8%)</span>
+            <span class="mx-4"><i class="fas fa-caret-up text-green-500"></i> BTC/USD: $98,000 (+3.2%)</span>
+            <span class="mx-4 text-slate-600">|</span>
+            <span class="mx-4"><i class="fas fa-caret-up text-green-500"></i> USD/IDR: 15,850 (+0.2%)</span>
+            <span class="mx-4"><i class="fas fa-caret-down text-red-500"></i> EUR/IDR: 16,920 (-0.1%)</span>
+            <span class="mx-4"><i class="fas fa-caret-up text-green-500"></i> IHSG: 7,200 (+1.5%)</span>
+            <span class="mx-4"><i class="fas fa-caret-up text-green-500"></i> GOLD: $2,045/oz (+0.8%)</span>
+        </div>
+    </div>
+
+    <nav id="navbar" class="fixed w-full top-[33px] transition-all duration-300 z-40 bg-white/80 backdrop-blur-lg border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3 group cursor-pointer">
+                    <div class="w-10 h-10 bg-gradient-to-br from-navy-900 to-blue-800 rounded-lg flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition">
+                        <i class="fas fa-landmark text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-xl text-navy-900 leading-none tracking-tight">SamikCorp</span>
+                        <span class="block text-[10px] font-bold text-gold-500 tracking-[0.2em] uppercase mt-1">Financial Group</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-semibold text-slate-600 hover:text-navy-900 transition">Beranda</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-navy-900 transition">Solusi</a>
+                    <a href="#calculator" class="text-sm font-semibold text-slate-600 hover:text-navy-900 transition">Simulasi</a> <a href="#track-record" class="text-sm font-semibold text-slate-600 hover:text-navy-900 transition">Kinerja</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-navy-900 text-white text-sm font-bold rounded-full hover:bg-blue-900 transition shadow-lg hover:shadow-blue-900/30 transform hover:-translate-y-0.5">
+                        Client Login <i class="fas fa-lock ml-2 text-xs opacity-70"></i>
+                    </a>
+                </div>
+
+                <button id="mobile-btn" class="md:hidden text-navy-900 text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-xl">
+            <a href="#home" class="block px-6 py-3 font-medium text-slate-700 hover:bg-slate-50">Beranda</a>
+            <a href="#services" class="block px-6 py-3 font-medium text-slate-700 hover:bg-slate-50">Solusi</a>
+            <a href="#calculator" class="block px-6 py-3 font-medium text-slate-700 hover:bg-slate-50">Simulasi</a>
+            <a href="#contact" class="block px-6 py-3 font-bold text-gold-500">Hubungi Kami</a>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-40 pb-20 lg:pt-48 lg:pb-32 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-blue-50/50 skew-x-12 translate-x-20 z-0"></div>
+        <div class="absolute bottom-20 left-10 w-64 h-64 bg-gold-400/10 rounded-full blur-3xl z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-50 border border-navy-100 text-navy-900 text-xs font-bold mb-6 tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        Solusi Modal Usaha & Investasi 2025
+                    </div>
+                    <h1 class="text-5xl sm:text-6xl font-extrabold text-navy-900 leading-[1.15] mb-6">
+                        Menumbuhkan <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-navy-900 via-blue-700 to-navy-900">Aset & Warisan</span> <br>
+                        Bisnis Anda.
+                    </h1>
+                    <p class="text-lg text-slate-500 mb-8 leading-relaxed max-w-lg">
+                        SamikCorp memberikan akses pendanaan korporasi, manajemen risiko, dan strategi pengelolaan kekayaan dengan transparansi penuh.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#calculator" class="px-8 py-4 bg-navy-900 text-white rounded-xl font-bold hover:bg-blue-900 transition shadow-xl shadow-navy-900/20 text-center flex items-center justify-center gap-2">
+                            Mulai Simulasi <i class="fas fa-calculator ml-1"></i>
+                        </a>
+                        <a href="#services" class="px-8 py-4 bg-white text-navy-900 border border-slate-200 rounded-xl font-bold hover:border-navy-900 hover:bg-slate-50 transition text-center">
+                            Pelajari Layanan
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 relative fade-in-up" style="transition-delay: 200ms;">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Executive Meeting" class="w-full h-auto object-cover transform hover:scale-105 transition duration-700">
+                        <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur px-6 py-4 rounded-xl shadow-lg border border-slate-100 max-w-xs">
+                            <div class="flex items-start gap-4">
+                                <div class="p-3 bg-green-100 rounded-lg text-green-600">
+                                    <i class="fas fa-chart-line text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-semibold uppercase">Pertumbuhan Aset</p>
+                                    <p class="text-2xl font-bold text-navy-900">+24.8%</p>
+                                    <p class="text-[10px] text-slate-400 mt-1">Laporan Q4 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 bg-white border-y border-slate-100 overflow-hidden">
+        <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-8">Dipercaya oleh institusi terkemuka</p>
+        <div class="relative w-full max-w-7xl mx-auto overflow-hidden px-4">
+            <div class="flex whitespace-nowrap animate-marquee items-center gap-16 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition duration-500">
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-700"><i class="fab fa-cc-visa text-3xl"></i> VISA Corporate</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-700"><i class="fab fa-cc-mastercard text-3xl"></i> Mastercard</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-700"><i class="fas fa-university text-3xl"></i> BANK MANDIRI</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-700"><i class="fas fa-building text-3xl"></i> BEI / IDX</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-700"><i class="fab fa-aws text-3xl"></i> AWS Secure</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-700"><i class="fas fa-shield-alt text-3xl"></i> OJK (Registered)</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-700"><i class="fab fa-cc-visa text-3xl"></i> VISA Corporate</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-700"><i class="fab fa-cc-mastercard text-3xl"></i> Mastercard</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="track-record" class="bg-navy-900 py-20 text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/10">
+                <div class="p-4 fade-in-up">
+                    <div class="text-4xl lg:text-5xl font-bold text-gold-400 mb-2 flex justify-center items-baseline">
+                        <span class="counter" data-target="500">0</span>
+                        <span class="text-2xl">M+</span>
+                    </div>
+                    <div class="text-slate-400 text-xs font-bold uppercase tracking-widest">Dana Terkelola</div>
+                </div>
+                <div class="p-4 fade-in-up" style="transition-delay: 100ms;">
+                    <div class="text-4xl lg:text-5xl font-bold text-white mb-2 flex justify-center items-baseline">
+                        <span class="counter" data-target="1500">0</span>
+                        <span class="text-2xl">+</span>
+                    </div>
+                    <div class="text-slate-400 text-xs font-bold uppercase tracking-widest">Klien Korporat</div>
+                </div>
+                <div class="p-4 fade-in-up" style="transition-delay: 200ms;">
+                    <div class="text-4xl lg:text-5xl font-bold text-white mb-2 flex justify-center items-baseline">
+                        <span class="counter" data-target="98">0</span>
+                        <span class="text-2xl">%</span>
+                    </div>
+                    <div class="text-slate-400 text-xs font-bold uppercase tracking-widest">Tingkat Retensi</div>
+                </div>
+                <div class="p-4 fade-in-up" style="transition-delay: 300ms;">
+                    <div class="text-4xl lg:text-5xl font-bold text-white mb-2 flex justify-center items-baseline">
+                        <span class="counter" data-target="12">0</span>
+                        <span class="text-2xl">Th</span>
+                    </div>
+                    <div class="text-slate-400 text-xs font-bold uppercase tracking-widest">Pengalaman</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <h2 class="text-navy-900 font-extrabold text-3xl sm:text-4xl mb-4">Layanan Keuangan Terintegrasi</h2>
+                <p class="text-slate-500">Kami fokus pada tiga pilar utama untuk memastikan kestabilan finansial bisnis dan aset pribadi Anda.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition duration-300 group fade-in-up">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Corporate Financing</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">Penyuntikan modal kerja, pembiayaan alat berat, dan solusi likuiditas jangka pendek dengan tenor fleksibel.</p>
+                    <a href="#" class="text-blue-600 font-bold text-sm hover:underline">Pelajari Skema &rarr;</a>
+                </div>
+
+                <div class="bg-navy-900 p-8 rounded-2xl shadow-xl shadow-navy-900/20 transform md:-translate-y-4 hover:-translate-y-6 transition duration-300 relative overflow-hidden group fade-in-up">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                    <div class="w-14 h-14 bg-gold-500 text-navy-900 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Wealth Management</h3>
+                    <p class="text-blue-100 text-sm leading-relaxed mb-6">Layanan premium pengelolaan portofolio aset (Saham, Obligasi, Reksa Dana) yang dipersonalisasi.</p>
+                    <a href="#" class="text-gold-400 font-bold text-sm hover:text-white transition">Hubungi Advisor &rarr;</a>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition duration-300 group fade-in-up">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Tax & Advisory</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">Konsultasi perpajakan strategis dan perencanaan warisan untuk efisiensi aset jangka panjang.</p>
+                    <a href="#" class="text-blue-600 font-bold text-sm hover:underline">Konsultasi Gratis &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-20 bg-white border-y border-slate-100">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-3xl font-bold text-navy-900">Simulasi Pinjaman Usaha</h2>
+                <p class="text-slate-500 mt-2">Hitung estimasi cicilan bulanan Anda dengan bunga kompetitif SamikCorp.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-2xl border border-slate-100 flex flex-col md:flex-row gap-10 fade-in-up">
+                <div class="md:w-1/2 space-y-8">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-navy-900">Jumlah Pinjaman</label>
+                            <span class="text-gold-600 font-bold" id="loanAmountDisplay">Rp 100.000.000</span>
+                        </div>
+                        <input type="range" min="10000000" max="5000000000" step="10000000" value="100000000" id="loanAmount" class="w-full">
+                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <span>10 Jt</span>
+                            <span>5 Miliar</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <label class="font-bold text-navy-900">Tenor (Bulan)</label>
+                            <span class="text-gold-600 font-bold" id="monthsDisplay">12 Bulan</span>
+                        </div>
+                        <input type="range" min="6" max="60" step="6" value="12" id="months" class="w-full">
+                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <span>6 Bulan</span>
+                            <span>60 Bulan</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <p class="text-xs text-blue-800"><i class="fas fa-info-circle mr-1"></i> Bunga flat 0.9% per bulan (simulasi).</p>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 bg-navy-900 rounded-xl p-8 text-white flex flex-col justify-center items-center text-center relative overflow-hidden">
+                    <div class="relative z-10">
+                        <p class="text-slate-400 text-sm uppercase tracking-wider mb-2">Estimasi Cicilan Per Bulan</p>
+                        <h3 class="text-4xl lg:text-5xl font-bold text-white mb-2" id="monthlyPayment">Rp 0</h3>
+                        <p class="text-xs text-slate-500 mt-4">*Syarat & Ketentuan berlaku.</p>
+                        <button class="mt-8 px-6 py-2 bg-gold-500 text-white rounded-lg font-bold hover:bg-gold-600 transition w-full shadow-lg">Ajukan Sekarang</button>
+                    </div>
+                    <div class="absolute top-0 left-0 w-full h-full bg-blue-600 opacity-10 rounded-full scale-150"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 bg-[url('https://www.transparenttextures.com/patterns/cube-coat.png')]"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10 fade-in-up">
+            <h2 class="text-center text-3xl font-bold mb-16">Dipercaya oleh Para Visioner</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-navy-800 p-8 rounded-2xl border border-navy-700 relative hover:border-gold-500 transition">
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-4xl text-navy-900"></i>
+                    <p class="italic text-slate-300 mb-6 leading-relaxed">"Proses pencairan modal di SamikCorp sangat cepat. Kalkulasinya transparan tanpa biaya tersembunyi. Sangat membantu cashflow perusahaan logistik kami."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-slate-300 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Budi Santoso</h4>
+                            <p class="text-xs text-gold-500 uppercase">CEO, PT Maju Logistik</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-navy-800 p-8 rounded-2xl border border-navy-700 relative hover:border-gold-500 transition">
+                    <i class="fas fa-quote-right absolute top-6 right-6 text-4xl text-navy-900"></i>
+                    <p class="italic text-slate-300 mb-6 leading-relaxed">"Wealth management team mereka sangat profesional. Portfolio saya tumbuh stabil di atas inflasi meski pasar sedang fluktuatif."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-slate-300 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1573496359-136d47552640?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Sarah Wijaya</h4>
+                            <p class="text-xs text-gold-500 uppercase">Private Investor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-navy-900 mb-8 text-center">Pertanyaan Umum (FAQ)</h2>
+            <div class="space-y-4">
+                <details class="group bg-slate-50 p-6 rounded-xl cursor-pointer border border-transparent hover:border-slate-200 transition">
+                    <summary class="flex justify-between items-center font-bold text-navy-900 list-none">
+                        <span>Apakah SamikCorp diawasi oleh OJK?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-slate-400"></i></span>
+                    </summary>
+                    <p class="text-slate-600 mt-4 text-sm leading-relaxed">
+                        Ya, seluruh aktivitas keuangan SamikCorp terdaftar dan diawasi oleh Otoritas Jasa Keuangan (OJK) serta mematuhi standar perbankan internasional untuk keamanan nasabah.
+                    </p>
+                </details>
+                <details class="group bg-slate-50 p-6 rounded-xl cursor-pointer border border-transparent hover:border-slate-200 transition">
+                    <summary class="flex justify-between items-center font-bold text-navy-900 list-none">
+                        <span>Berapa minimum investasi untuk Wealth Management?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-slate-400"></i></span>
+                    </summary>
+                    <p class="text-slate-600 mt-4 text-sm leading-relaxed">
+                        Untuk layanan Wealth Management Prioritas, saldo awal minimum adalah Rp 500.000.000. Namun, kami memiliki produk ritel mulai dari Rp 10.000.000.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy-900 text-slate-400 pt-16 pb-8 border-t border-blue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <h4 class="text-white text-2xl font-bold mb-4">SamikCorp.</h4>
+                <p class="text-sm text-slate-400 mb-6 max-w-sm">
+                    Membangun ekosistem keuangan yang tangguh dan berkelanjutan bagi para visioner bisnis di Indonesia.
+                </p>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-4">Kontak</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-gold-400 transition">admin@samikcorp.com</a></li>
+                    <li><a href="#" class="hover:text-gold-400 transition">+62 21 500-999</a></li>
+                    <li>SCBD Lot 28, Jakarta</li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-4">Legal</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-white transition">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-xs border-t border-white/5 pt-8">
+            &copy; 2025 SamikCorp Finance Group. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // 2. Animated Counters (Logic untuk menghitung angka naik)
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // 3. Intersection Observer (Trigger animasi saat scroll)
+        const observerOptions = {
+            threshold: 0.1 // Sedikit diubah agar lebih cepat muncul
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Jika yang terlihat adalah section stats, jalankan counter
+                    if(entry.target.querySelector('.counter')) {
+                        animateCounters();
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // [BARU] 4. LOGIKA CALCULATOR
+        const loanAmount = document.getElementById('loanAmount');
+        const months = document.getElementById('months');
+        const loanAmountDisplay = document.getElementById('loanAmountDisplay');
+        const monthsDisplay = document.getElementById('monthsDisplay');
+        const monthlyPayment = document.getElementById('monthlyPayment');
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        function calculate() {
+            // Cek apakah elemen ada sebelum dijalankan (untuk menghindari error jika user menghapus section)
+            if(!loanAmount) return;
+
+            const principal = parseInt(loanAmount.value);
+            const duration = parseInt(months.value);
+            const interestRate = 0.009; // Contoh bunga flat 0.9% per bulan
+
+            const interest = principal * interestRate * duration;
+            const total = principal + interest;
+            const monthly = total / duration;
+
+            loanAmountDisplay.innerText = formatRupiah(principal);
+            monthsDisplay.innerText = duration + " Bulan";
+            monthlyPayment.innerText = formatRupiah(monthly);
+        }
+
+        // Jalankan event listener jika elemen ditemukan
+        if(loanAmount && months) {
+            loanAmount.addEventListener('input', calculate);
+            months.addEventListener('input', calculate);
+            calculate(); // Jalankan sekali saat load
+        }
+    </script>
+</body>
+</html>
